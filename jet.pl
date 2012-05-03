@@ -19,15 +19,15 @@ use File::Copy;
 # Input parameters
 # ==================
 # Black hole mass (in 10^6 Solar masses)
-$m="1.6d2";
+$m="6.3d1";
 # Mdot_jet (mass-loss rate in the jet in Eddington units)
-$dotmj="1.8d-6";
+$dotmj="1.2d-5";
 # p (power-law index of energy distribution of accelerated electrons)
-$p="2.1d0";
+$p="2.05d0";
 # epsilon_e (fraction of energy in accelerated electrons)
-$epse="0.01d0";
+$epse="0.6d0";
 # epsilon_B (fraction of energy in magnetic field)
-$epsb="0.01d0";
+$epsb="1d-4";
 # phi (half-opening angle of jet)
 $phi="5.73d0";
 # Gamma_j (Lorentz factor of electrons in jet)
@@ -37,7 +37,7 @@ $xie="0.1d0";
 # z0 (size of the jet-formation region)
 $z0="10d0";
 # inclination angle of jet
-$theta="30d0";
+$theta="50d0";
 
 # Ti (ion temperature in the accretion flow)
 $ti="6.3d11";
@@ -55,9 +55,9 @@ $parfile="jet.par";
 
 
 # Opens pipe to ADAF dynamics code
-#open(JET,"|~/Documents/work/projects/liners/jetcode/jet");
-open(JET,"|wine ~/Wine\\ Files/drive_c/jet.exe")  or 
-    die "Cannot open jet code! \n";  # stupid workaround in order to be able to run Feng's code, compiled with g77 in windows
+open(JET,"|~/Documents/work/projects/adafjet/jet/jet");
+#open(JET,"|wine ~/Wine\\ Files/drive_c/jet.exe")  or 
+#    die "Cannot open jet code! \n";  # stupid workaround in order to be able to run Feng's code, compiled with g77 in windows
 
 print JET "$m \n";
 print JET "$ti \n";
