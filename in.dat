@@ -31,4 +31,4 @@ $beta="0.9";
 # Spectrum filename
 $outfile="jet.dat";
 # Name of parameter file (output)
-$parfile="jet.par";
+$parfile="in.dat";

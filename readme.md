@@ -19,11 +19,7 @@ Then copy the binary file `jet` to wherever you want.
 1. edit `jet.pl` and adjust the path to the executables (variable `$jetbinary`)
 2. cd to the directory that will contain the SED
 3. edit the input file (usually `in.dat`) with the desired model parameters
-4. run `jet.pl` to compute the SED 
-
-For visualizing the resulting SEDs, use the code `work/codes/python/model.py`
-
-If you are having trouble finding a global solution, try playing around with `dyntype.pl`. Instead of trying to find automatically the "shooting value" or eigenvalue of the boundary value problem, you input eigenvalues manually and inspect the resulting plots radius vs radial velocity.
+4. run `jet.pl` to compute the SED. The output ASCII file will be stored in `jet.dat`
 
 ## Examples of models
 
