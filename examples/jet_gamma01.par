@@ -1,0 +1,34 @@
+# Input parameters
+# ==================
+# Black hole mass (in 10^6 Solar masses)
+$m="1d2";
+# Mdot_jet (mass-loss rate in the jet in Eddington units)
+$dotmj="1d-6";
+# p (power-law index of energy distribution of accelerated electrons)
+$p="2.2d0";
+# epsilon_e (fraction of energy in accelerated electrons)
+$epse="1d-1";
+# epsilon_B (fraction of energy in magnetic field)
+$epsb="1d-2";
+# phi (half-opening angle of jet)
+$phi="5.73d0";
+# Gamma_j (Lorentz factor of electrons in jet)
+$gammaj="2.3d0"; 
+# xi_e (fraction of electrons that are accelerated by the shock)
+$xie="0.1d0";
+# z0 (size of the jet-formation region)
+$z0="10d0";
+# inclination angle of jet
+$theta="30d0";
+
+# Ti (ion temperature in the accretion flow)
+$ti="1d11.8";
+# Te (electron temperature in the accretion flow)
+$te="1d9";
+# beta
+$beta="0.9";
+
+# Spectrum filename
+$outfile="jet_gamma01.dat";
+# Name of parameter file (output)
+$parfile="jet_gamma01.par";
