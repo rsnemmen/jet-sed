@@ -1,10 +1,10 @@
 #!/usr/bin/perl -w
 #
-# Passes many arguments to the fortran code sent by Feng Yuan that
-# calculates the spectrum of the jet. You need first to 
-# compile this code (of course).
+# Passes many arguments to the jet code.
 #
-# Requires the code jet_new.f, my modification of Feng's code.
+
+# Path to jet binary file
+$jetbinary="~/work/projects/adafjet/jet/jet";
 
 # Needed so that I can plot with Gnuplot
 use FileHandle; # see http://perl.plover.com/FAQs/Buffering.html
@@ -49,14 +49,14 @@ $beta="0.9";
 # Spectrum filename
 $outfile="jet.dat";
 # Name of parameter file (output)
-$parfile="jet.par";
+$parfile="in.dat";
 # ============================================
 
 
 
-# Opens pipe to ADAF dynamics code
-#open(JET,"|~/Documents/work/projects/adafjet/jet/jet");
-open(JET,"|wine jet.exe")  or 
+# Opens pipe to jet code
+#open(JET,"|wine jet.exe")  or 
+open(JET,"| $jetbinary")  or 
     die "Cannot open jet code! \n";  # stupid workaround in order to be able to run Feng's code, compiled with g77 in windows
 
 print JET "$m \n";
