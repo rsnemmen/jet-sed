@@ -14,14 +14,18 @@ Then copy the binary file `jet` to wherever you want.
 - Fortran compiler (e.g., gfortran)
 - Perl
 
-# Usage
+# Quick start
 
 1. edit `jet.pl` and adjust the path to the executables (variable `$jetbinary`)
 2. cd to the directory that will contain the SED
 3. edit the input file (usually `in.dat`) with the desired model parameters
 4. run `jet.pl` to compute the SED. The output ASCII file will be stored in `jet.dat`
 
-## Examples of models
+## Parameters
+
+I usually set the black hole mass to the empirical estimate and begin with the initial values `dotmj=1E-6`,`p=2.2`, `epse=0.1` and `epsb = 0.01`. Then I vary the values until I get the radio spectra well. Sometimes the jet model accounts for the whole SED, even X-rays. 
+
+For a more complete description of the fit procedure, see section 3.4 in Nemmen et al. 2014. Section 3.2.3 in Nemmen (2009, PhD thesis) illustrates the effect of changing the jet parameters in the SEDs.
 
 Several examples of input parameter files are included in the `examples` folder, along with `IDL` scripts (ugh).
 
@@ -58,13 +62,13 @@ Perl script that drives `jet.f`.
 
 General, succint description of SED models: [Nemmen et al. (2014)](http://mnras.oxfordjournals.org/content/438/4/2804)
 
-More details about models: [Rodrigo Nemmen's PhD thesis](http://hdl.handle.net/10183/16325) (in portuguese), [Yuan et al. (2003)](http://adsabs.harvard.edu/abs/2003ApJ...598..301Y)
+More details about models: [Rodrigo Nemmen's PhD thesis](http://hdl.handle.net/10183/16325) (in portuguese). Section 3.2.3 illustrates the effect of changing the jet parameters in the SEDs
 
 Physics: Spada et al. 2001 MNRAS; Piran 1999 for the internal shock equations.
 
 # TODO
 
-- [ ] 
+- [ ] convert IDL scripts to python
 
 ---
 
