@@ -67,6 +67,7 @@ Physics: Spada et al. 2001 MNRAS; Piran 1999 for the internal shock equations.
 
 # TODO
 
+- [ ] fix weird error: compiled jet code gives nonsensical SEDs 
 - [ ] convert IDL scripts to python
 
 ---
