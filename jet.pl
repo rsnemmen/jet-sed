@@ -4,7 +4,8 @@
 #
 
 # Path to jet binary file
-$jetbinary="~/work/projects/adafjet/jet/jet";
+#$jetbinary="~/work/projects/adafjet/jet/jet";
+$jetbinary="wine ~/work/projects/adafjet/jet/jet.exe";
 
 # Needed so that I can plot with Gnuplot
 use FileHandle; # see http://perl.plover.com/FAQs/Buffering.html
@@ -49,13 +50,12 @@ $beta="0.9";
 # Spectrum filename
 $outfile="jet.dat";
 # Name of parameter file (output)
-$parfile="in.dat";
+$parfile="jet.par";
 # ============================================
 
 
 
 # Opens pipe to jet code
-#open(JET,"|wine jet.exe")  or 
 open(JET,"| $jetbinary")  or 
     die "Cannot open jet code! \n";  # stupid workaround in order to be able to run Feng's code, compiled with g77 in windows
 

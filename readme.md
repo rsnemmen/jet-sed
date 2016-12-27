@@ -16,10 +16,9 @@ Then copy the binary file `jet` to wherever you want.
 
 # Quick start
 
-1. edit `jet.pl` and adjust the path to the executables (variable `$jetbinary`)
+1. edit `jet.pl`, change model parameters and adjust the path to the executables (variable `$jetbinary`) 
 2. cd to the directory that will contain the SED
-3. edit the input file (usually `in.dat`) with the desired model parameters
-4. run `jet.pl` to compute the SED. The output ASCII file will be stored in `jet.dat`
+3. run `jet.pl` to compute the SED. The output ASCII file will be stored in `jet.dat` and the model parameters will be stored for reference in `jet.par` 
 
 ## Parameters
 
