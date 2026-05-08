@@ -10,6 +10,8 @@ namespace {
 
 constexpr double pi_model = 3.1416;
 
+// Polynomial approximation to the Euler gamma function used by the
+// synchrotron power-law emissivity and absorption coefficients.
 double gamma_approx(double x) {
     static constexpr std::array<double, 11> a = {
         0.0000677106, -0.0003442342, 0.0015397681, -0.0024467480,
@@ -43,6 +45,8 @@ double gamma_approx(double x) {
     return s * t;
 }
 
+// Modified Bessel function I_n(x). The thermal synchrotron formula uses
+// Bessel functions for relativistic Maxwellian electrons.
 double bessel_i_approx(int n, double x) {
     static constexpr std::array<double, 7> a = {
         1.0, 3.5156229, 3.0899424, 1.2067492, 0.2659732, 0.0360768, 0.0045813};
@@ -132,6 +136,8 @@ double bessel_i_approx(int n, double x) {
     return p;
 }
 
+// Modified Bessel function K_n(x), paired with I_n above for the thermal
+// synchrotron emissivity normalization.
 double bessel_k_approx(int n, double x) {
     static constexpr std::array<double, 7> a = {
         -0.57721566, 0.4227842, 0.23069756, 0.0348859, 0.00262698, 0.0001075, 0.0000074};
@@ -204,6 +210,8 @@ double bessel_k_approx(int n, double x) {
     return p;
 }
 
+// Three-point Lagrange interpolation table for the pitch-angle averaged
+// synchrotron kernel at small argument.
 double lagrange_synchrotron(double x) {
     static constexpr std::array<double, 20> x0 = {
         0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8,
@@ -237,6 +245,8 @@ double lagrange_synchrotron(double x) {
     return y;
 }
 
+// Synchrotron kernel used when integrating over a power-law electron
+// distribution; large arguments use the asymptotic expansion.
 double synchrotron_kernel(double x, double divisor) {
     if (x < 10.0) {
         return lagrange_synchrotron(x);
@@ -272,6 +282,14 @@ JetResult compute_jet_spectrum(const JetParameters& params) {
 
     constexpr int n_zones = 100;
     constexpr int n_freq = 130;
+    // Zone-dependent jet quantities, mostly retaining the names from the
+    // original Fortran code:
+    // z: distance along the conical jet; rho: preshock mass density.
+    // gamin/gamamax/gamac: minimum, maximum, and cooling electron Lorentz factors.
+    // densh: shocked proton number density; nth: thermal electron number density.
+    // bth: magnetic field coupled to thermal electrons; b: shock-amplified field.
+    // nub: nonrelativistic Larmor frequency; numin/nuc: synchrotron frequencies
+    // from gamin and gamac; npl0: normalization for injected power-law electrons.
     std::array<double, 201> z{};
     std::array<double, 201> rho{};
     std::array<double, 201> gamin{};
@@ -285,6 +303,10 @@ JetResult compute_jet_spectrum(const JetParameters& params) {
     std::array<double, 201> numin{};
     std::array<double, 201> npl0{};
     std::array<double, 201> nth{};
+    // Frequency-grid quantities:
+    // nnu is the observed frequency grid; nu is the comoving frequency after
+    // removing Doppler boosting; nulu is observed nu L_nu. tau and flux are
+    // accumulated optical depth and flux contributions over conical zones.
     std::array<double, 131> nu{};
     std::array<double, 131> nnu{};
     std::array<double, 131> nulu{};
@@ -300,6 +322,9 @@ JetResult compute_jet_spectrum(const JetParameters& params) {
     const double te = params.electron_temperature_k;
     const double beta = params.beta;
 
+    // Basic jet scales and kinematics. dotmj is the jet mass-loss rate in
+    // Eddington units, fai is the jet half-opening angle, seta is the viewing
+    // angle, and delta is the Doppler beaming factor.
     const double rs = 2.0 * 6.672e-8 * 1.989e33 * m / 9.0e20;
     const double dotme = 1.39e18 * m;
     const double dotmj = params.mass_loss_edd * dotme;
@@ -324,21 +349,30 @@ JetResult compute_jet_spectrum(const JetParameters& params) {
         z[i] = z0 + std::pow(10.0, 0.078 * i) * rs;
         rho[i] = dotmj / 3.14 / z[i] / z[i] / fai / fai / vj;
         nth[i] = rho[i] / mp;
+        // Blandford-McKee shock compression estimate for the post-shock
+        // proton density, called n_2 in the original notes.
         densh[i] = (4.0 * gamash + 3.0) * rho[i] / mp;
     }
 
     double jet_power = 0.0;
     for (int i = 1; i <= n_zones; ++i) {
+        // Thermal magnetic field from the gas pressure and beta = P_gas/P_total.
         bth[i] = std::sqrt(8.0 * 3.14 * (1.0 - beta) / beta * 1.38e-16 * rho[i] / mp *
                            (ti / mui + te / mue));
+        // Kinetic plus internal plus magnetic energy flux carried by the jet.
         jet_power = dotmj / rho[i] * gamaj * gamaj *
                     (bth[i] * bth[i] / 8.0 / 3.14 + rho[i] * ti * 8.3e7 + rho[i] * 9.0e20);
+        // Shock-amplified tangled magnetic field: epsilon_b is the fraction of
+        // post-shock internal energy density stored in magnetic field.
         b[i] = std::sqrt(8.0 * 3.14 * epsb * (gamash - 1.0) * densh[i] * mp) * 3.0e10;
         nub[i] = 2.8e6 * b[i];
+        // Maximum Lorentz factor for electrons accelerated by reconnection.
         gamamax[i] =
             0.1 * std::sqrt(std::sqrt(1.0e4 / 1.0e4)) * std::sqrt(1.0 / 4.8e-10 / bth[i]) *
             9.1e-28 * 9.0e20 / 4.8e-10;
 
+        // Minimum Lorentz factor for shock-accelerated electrons. epsilon_e
+        // sets the electron energy share and xi the accelerated-electron fraction.
         if (p > 2.01) {
             gamin[i] = (p - 2.0) / (p - 1.0) * 1838.0 * (gamash - 1.0) * epse / xi;
         } else {
@@ -348,14 +382,19 @@ JetResult compute_jet_spectrum(const JetParameters& params) {
         }
 
         numin[i] = 0.45 * gamin[i] * gamin[i] * nub[i];
+        // Cooling Lorentz factor: electrons above gamac cool within the local
+        // dynamical scale, steepening the power-law distribution by one.
         gamac[i] = 2.4e19 / b[i] / b[i] / z[i];
         const double filling_factor = 0.1;
+        // Normalization for injected nonthermal electrons in the shocked sheet.
         npl0[i] = xi * densh[i] * std::pow(gamin[i], p - 1.0) * filling_factor;
 
         for (int j = 1; j <= n_freq; ++j) {
             nnu[j] = std::pow(10.0, 8.1 + 0.1 * j);
             nu[j] = nnu[j] / delta;
 
+            // Thermal synchrotron emissivity from a relativistic Maxwellian.
+            // jth is per steradian; ath follows from Kirchhoff's law j_nu/B_nu.
             const double setae = 1.686e-10 * te;
             const double xx = 5.29e-12 * nu[j] / setae / setae / std::sqrt(rho[i]) /
                               std::sqrt((1.0 - beta) / beta) / std::sqrt(ti / mui + te / mue);
@@ -375,6 +414,9 @@ JetResult compute_jet_spectrum(const JetParameters& params) {
             const double ath = jth / bnu;
             nuc[i] = 0.45 * gamac[i] * gamac[i] * nub[i];
 
+            // Nonthermal synchrotron emissivity for a broken power-law electron
+            // distribution. gamac < gamin is the fast-cooling branch; otherwise
+            // electrons cool only above the cooling break.
             double pp = 0.0;
             double npl = 0.0;
             double jpl1 = 0.0;
@@ -456,6 +498,8 @@ JetResult compute_jet_spectrum(const JetParameters& params) {
                 }
             }
 
+            // Power-law self-absorption coefficient and source function for the
+            // combined thermal plus nonthermal emission.
             const double capl = std::sqrt(3.0 * pi_model) / 8.0 * std::pow(3.0, pp / 2.0) *
                                 (pp - 1.0) / 9.1e-28 *
                                 gamma_approx((3.0 * pp + 2.0) / 12.0) *
@@ -466,11 +510,15 @@ JetResult compute_jet_spectrum(const JetParameters& params) {
             const double source = ((1.0 - xi) * jth + jpl) / (ath + apl);
             tau[j] = (apl + ath) * z[i] * fai / std::sin(seta);
             const double area = 2.0 * (z[i] * fai) * (z[i] - z[i - 1]);
+            // Add this conical slice using the transfer factor 1-exp(-tau),
+            // with the thin-limit form to avoid cancellation at small tau.
             if (tau[j] > 1.0e-3) {
                 flux[j] += area * source * (1.0 - std::exp(-tau[j]));
             } else {
                 flux[j] += area * source * tau[j];
             }
+            // Observed isotropic-equivalent luminosity: L_obs(nu_obs) =
+            // delta^3 L'(nu_obs/delta).
             nulu[j] = nu[j] * flux[j] * std::pow(delta, 3.0);
         }
     }
