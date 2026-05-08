@@ -21,12 +21,6 @@ Requirements: `gfortran`, `perl`
 
 Output: `jet.dat` (SED, two-column ASCII: log10 ν, log10 νLν), `jet.par` (parameter record), and `jet.png` (SED plot)
 
-**Known issue**: The natively compiled `jet` binary currently produces nonsensical SEDs (open bug). The workaround in `jet.pl` runs the Windows-compiled `jet.exe` via `wine`:
-```perl
-$jetbinary="wine ~/work/projects/adafjet/jet/jet.exe";
-```
-Change this to `$jetbinary="./jet"` once the Fortran compilation bug is resolved.
-
 ## Architecture
 
 ```

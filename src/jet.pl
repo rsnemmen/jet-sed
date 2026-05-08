@@ -59,7 +59,7 @@ $parfile="jet.par";
 
 # Opens pipe to jet code
 open(JET,"| $jetbinary")  or 
-    die "Cannot open jet code! \n";  # stupid workaround in order to be able to run Feng's code, compiled with g77 in windows
+    die "Cannot open jet code! \n";
 
 print JET "$m \n";
 print JET "$ti \n";
@@ -112,7 +112,6 @@ sub convDbl {
    $temp =~ s/d/e/;
    return $temp;
 }
-
 
 
 
