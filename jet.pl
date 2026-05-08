@@ -3,9 +3,11 @@
 # Passes many arguments to the jet code.
 #
 
-# Path to jet binary file
-#$jetbinary="~/work/projects/adafjet/jet/jet";
-$jetbinary="wine ~/work/projects/adafjet/jet/jet.exe";
+# Path to jet binary
+my $script_dir = $0;
+$script_dir =~ s|/[^/]+$||;
+$script_dir = "." if $script_dir eq $0;
+$jetbinary = "$script_dir/jet";
 
 # Needed so that I can plot with Gnuplot
 use FileHandle; # see http://perl.plover.com/FAQs/Buffering.html
