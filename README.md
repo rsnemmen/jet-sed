@@ -1,8 +1,7 @@
-Relativistic jet: spectrum
+Relativistic jet spectrum
 ============================
 
-Routines to compute the spectral energy distributions (SEDs) of relativistic
-jets.
+Routines to compute the spectral energy distributions (SEDs) of relativistic jets assuming the internal-shock treatment,  synchrotron self-absorption, and relativistic Doppler boosting.
 
 # Installation
 
@@ -48,8 +47,8 @@ along the jet.
 The implemented calculation assumes a conical, relativistic jet with fixed
 half-opening angle, bulk Lorentz factor, and viewing angle. Shocks accelerate
 a fraction of the electrons into a nonthermal power-law distribution
-`N(gamma) proportional to gamma^-p`. The parameters `epsilon_e` and
-`epsilon_b` set the fractions of post-shock energy stored in accelerated
+$N(\gamma) \propto \gamma^{-p}$. The parameters $\epsilon_e$ and
+$\epsilon_b$ set the fractions of post-shock energy stored in accelerated
 electrons and magnetic field. The emission is dominated by synchrotron
 radiation: the optically thick part mainly shapes the radio spectrum, while
 the optically thin part can extend to X-rays in jet-dominated models.
@@ -100,7 +99,7 @@ difficult to explain with this jet synchrotron model alone and may require an
 ADAF contribution in the broader accretion-jet framework.
 
 For a more complete description of the fit procedure, see section 3.4 in
-Nemmen et al. (2014). Section 3.2.3 in Nemmen (2009, PhD thesis) illustrates
+Nemmen et al. (2014). Section 3.2.3 in Nemmen (PhD thesis) illustrates
 the effect of changing the jet parameters in the SEDs.
 
 # Software 
@@ -125,8 +124,13 @@ historical reference.
 
 # References
 
-General, succint description of SED models: [Nemmen et al. (2014)](http://mnras.oxfordjournals.org/content/438/4/2804)
+- **Broad description of models and applications**: [Nemmen et al. (2014)](http://mnras.oxfordjournals.org/content/438/4/2804)
+- **Effect of varying parameters**: [Rodrigo Nemmen's PhD thesis](http://hdl.handle.net/10183/16325) (in portuguese). Section 3.2.3 illustrates the effect of changing the jet parameters in the SEDs
+- **Detailed physics**: [Spada et al. 2001 MNRAS](https://academic.oup.com/mnras/article/325/4/1559/981796); Piran 1999 for the internal shock equations.
 
-More details about models: [Rodrigo Nemmen's PhD thesis](http://hdl.handle.net/10183/16325) (in portuguese). Section 3.2.3 illustrates the effect of changing the jet parameters in the SEDs
+# Citation
 
-Physics: Spada et al. 2001 MNRAS; Piran 1999 for the internal shock equations.
+If you use this code, please cite: 
+
+- [Nemmen et al. (2014)](http://mnras.oxfordjournals.org/content/438/4/2804): Spectral models for low-luminosity active galactic nuclei in LINERs: the role of advection-dominated accretion and jets
+- [Spada et al. (2001)](https://academic.oup.com/mnras/article/325/4/1559/981796): Internal shocks in the jets of radio-loud quasars
