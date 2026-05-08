@@ -16,9 +16,17 @@ Then copy the binary file `jet` to wherever you want.
 
 # Quick start
 
-1. edit `jet.pl`, change model parameters and adjust the path to the executables (variable `$jetbinary`) 
-2. cd to the directory that will contain the SED
-3. run `jet.pl` to compute the SED. The output ASCII file will be stored in `jet.dat` and the model parameters will be stored for reference in `jet.par` 
+1. Build the Fortran executable:
+
+       make
+
+2. Edit `src/jet.pl` to set the model parameters.
+3. `cd` to the directory that will contain the SED output files.
+4. Run the driver script:
+
+       /path/to/repo/src/jet.pl
+
+   This writes the spectrum to `jet.dat`, stores the model parameters in `jet.par`, and, if Python plotting dependencies are installed, creates `jet.png`.
 
 ## Parameters
 
@@ -79,5 +87,4 @@ Physics: Spada et al. 2001 MNRAS; Piran 1999 for the internal shock equations.
 
 Copyright (c) 2016, [Rodrigo Nemmen](http://rodrigonemmen.com), [Feng Yuan](http://center.shao.ac.cn/fyuan/yuan.html).
 [All rights reserved](http://opensource.org/licenses/BSD-2-Clause).
-
 
