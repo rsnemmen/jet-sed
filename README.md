@@ -74,17 +74,3 @@ More details about models: [Rodrigo Nemmen's PhD thesis](http://hdl.handle.net/1
 
 Physics: Spada et al. 2001 MNRAS; Piran 1999 for the internal shock equations.
 
-# TODO
-
-- [ ] fix weird error: compiled jet code gives nonsensical SEDs 
-- [ ] convert IDL scripts to python
-
----
-
-
-&nbsp;
-
-&nbsp;
-
-Copyright (c) 2016, [Rodrigo Nemmen](http://rodrigonemmen.com), [Feng Yuan](http://center.shao.ac.cn/fyuan/yuan.html).
-[All rights reserved](http://opensource.org/licenses/BSD-2-Clause).
