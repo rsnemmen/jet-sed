@@ -57,3 +57,10 @@ jet.pl  →  jet.f (via stdin pipe)  →  jet1-2.dat  →  renamed to jet.dat
 | `$beta` | Plasma beta (ratio of gas to total pressure) | `0.9` |
 
 Fortran uses double-precision notation (`1.d0`); the `convDbl` sub in `jet.pl` converts to float notation if needed. Fix the radio spectrum first by tuning `dotmj`, `p`, `epse`, `epsb` before adjusting other parameters. See Nemmen et al. (2014) §3.4 for the full fitting procedure.
+
+## Physics references
+
+The full physics and application of this code are described in detail in two papers included in `docs/`:
+
+- **`docs/spada2001/paper.tex`** — Spada et al. (2001, MNRAS): the internal shock scenario for relativistic jets, including shell dynamics, shock hydrodynamics, synchrotron/SSC/EC emission, and self-absorption. This is the foundational physics paper for `jet.f`.
+- **`docs/nemmen2014/liners.tex`** — Nemmen et al. (2014, MNRAS): application of the jet model to low-luminosity AGN (LINERs), with the fitting procedure (§3.4) and discussion of parameter effects on SEDs (see also the PhD thesis referenced in the README).
