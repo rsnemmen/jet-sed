@@ -8,5 +8,4 @@ jet: jet.f
 	$(FC) $(FFLAGS) jet.f -o jet
 
 clean:
-	rm -f *.o *.mod *_new *_alone
-
+	rm -f jet *.o *.mod *_new *_alone
