@@ -34,10 +34,6 @@ I usually set the black hole mass to the empirical estimate and begin with the i
 
 For a more complete description of the fit procedure, see section 3.4 in Nemmen et al. 2014. Section 3.2.3 in Nemmen (2009, PhD thesis) illustrates the effect of changing the jet parameters in the SEDs.
 
-Several examples of input parameter files are included in the `examples` folder, along with `IDL` scripts (ugh).
-
-
-
 # Software 
 
 ## List of codes and their functions
@@ -55,16 +51,8 @@ parameters, and optionally plots the SED.
 `plot_jet.py`
 Python plotting script for `jet.dat` and `jet.toml`.
 
-`jet.old.f`
-Original code.
-
-
-
-## Description of folders
-
-`./examples`
-  Folder that contains several different models computed with different parameters, to learn about the effect of the parameters on the SED.
-
+The original Fortran 77 base code is available on the `legacy` branch for
+historical reference.
 
 # References
 
@@ -73,4 +61,3 @@ General, succint description of SED models: [Nemmen et al. (2014)](http://mnras.
 More details about models: [Rodrigo Nemmen's PhD thesis](http://hdl.handle.net/10183/16325) (in portuguese). Section 3.2.3 illustrates the effect of changing the jet parameters in the SEDs
 
 Physics: Spada et al. 2001 MNRAS; Piran 1999 for the internal shock equations.
-

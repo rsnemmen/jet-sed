@@ -9,53 +9,56 @@ This repository computes spectral energy distributions (SEDs) of stationary, rel
 ## Build
 
 ```bash
-make -C src/   # compiles src/jet.f → src/jet binary using gfortran
+make   # builds the C++ engine with CMake when available, otherwise via src/Makefile
 ```
 
-Requirements: `gfortran`, `perl`
+Requirements: C++17 compiler and Python 3.11+. Optional: CMake, NumPy, and Matplotlib.
 
 ## Running the model
 
-1. Edit `src/jet.pl`: set model parameters
-2. From the output directory, run `./src/jet.pl`
+1. Edit `configs/default.toml` or copy it to a run-specific TOML file.
+2. Run `python3 src/run_jet.py configs/default.toml --out-dir runs/default`.
 
-Output: `jet.dat` (SED, two-column ASCII: log10 ν, log10 νLν), `jet.par` (parameter record), and `jet.png` (SED plot)
+Output: `jet.dat` (SED, two-column ASCII: log10 nu, log10 nuLnu), `jet.toml` (resolved parameter record), and `jet.png` (SED plot, when plotting dependencies are installed).
 
 ## Architecture
 
 ```
-src/jet.pl  →  src/jet.f (via stdin pipe)  →  jet1-2.dat  →  renamed to jet.dat  →  jet.png
+configs/default.toml  ->  src/run_jet.py  ->  jet_cpp  ->  jet.dat / jet.toml  ->  jet.png
 ```
 
-- **`src/jet.f`**: Fortran 77 code. Reads 13 parameters from stdin, integrates emission over 100 jet zones (logarithmically spaced from `z0` outward), and for each zone computes synchrotron emission from both thermal and power-law electrons over 130 frequency bins. Writes `log10(ν)` vs `log10(νLν)` to `jet1-2.dat`. Internal functions: `mgam1` (gamma function), `mbsl3`/`mbsl4` (modified Bessel functions), `lagr13` (Lagrange interpolation for synchrotron kernel).
-- **`src/jet.pl`**: Perl driver. Holds all physical parameters, pipes them to `jet.f` in the required order, renames output, benchmarks runtime, saves a copy of the parameter block to `jet.par`, then calls `plot_jet.py`.
-- **`src/plot_jet.py`**: Python script. Reads `jet.dat` and `jet.par`, plots the SED with parameters in a legend box, saves `jet.png`.
-- **`spectra/`**: Observed multi-wavelength data for LLAGN (M81, M87, NGC 3379, etc.) used for fitting.
-- **`examples/`**: Parameter files (`.par`) and pre-computed `.dat` outputs showing the effect of varying individual parameters (`epsb`, `epse`, `gamma`, `mass`, `mdot`, `p`, `te`, `ti`). IDL scripts (`.pro`) plot these comparisons.
+- **`src/jet_model.cpp`**: C++ numerical model. Integrates emission over jet zones and computes synchrotron emission from thermal and power-law electrons.
+- **`src/jet_main.cpp`**: Command-line entry point. Accepts named numeric options, writes the ASCII SED to `jet.dat`, and prints the jet power diagnostic.
+- **`src/run_jet.py`**: Python driver. Reads TOML parameters, validates them, builds or locates the C++ engine, writes `jet.dat` and `jet.toml`, and optionally calls `plot_jet.py`.
+- **`src/plot_jet.py`**: Python script. Reads `jet.dat` and `jet.toml`, plots the SED with parameters in a legend box, saves `jet.png`.
 
-## Parameters (set in `src/jet.pl`)
+## Parameters
 
 | Variable | Description | Typical start |
 |----------|-------------|---------------|
-| `$m` | BH mass (10⁶ M☉) | empirical estimate |
-| `$dotmj` | Jet mass-loss rate (Eddington units) | `1e-6` |
-| `$p` | Power-law index of electron energy distribution | `2.2` |
-| `$epse` | Fraction of shock energy in electrons | `0.1` |
-| `$epsb` | Fraction of shock energy in magnetic field | `0.01` |
-| `$phi` | Jet half-opening angle (degrees) | `5.73` |
-| `$gammaj` | Lorentz factor of jet | `10` |
-| `$xie` | Fraction of electrons accelerated by shocks | `0.1` |
-| `$z0` | Jet-formation region size (Schwarzschild radii) | `10` |
-| `$theta` | Viewing angle (degrees) | `30` |
-| `$ti` | Ion temperature of accretion flow (K) | `6.3e11` |
-| `$te` | Electron temperature of accretion flow (K) | `1e9` |
-| `$beta` | Plasma beta (ratio of gas to total pressure) | `0.9` |
+| `mass_1e6_msun` | BH mass (10^6 solar masses) | empirical estimate |
+| `mass_loss_edd` | Jet mass-loss rate (Eddington units) | `1e-6` |
+| `p` | Power-law index of electron energy distribution | `2.2` |
+| `epsilon_e` | Fraction of shock energy in electrons | `0.1` |
+| `epsilon_b` | Fraction of shock energy in magnetic field | `0.01` |
+| `half_opening_angle_deg` | Jet half-opening angle (degrees) | `5.73` |
+| `lorentz_factor` | Lorentz factor of jet | `10` |
+| `xi_e` | Fraction of electrons accelerated by shocks | `0.1` |
+| `z0_rs` | Jet-formation region size (Schwarzschild radii) | `10` |
+| `viewing_angle_deg` | Viewing angle (degrees) | `30` |
+| `ion_temperature_k` | Ion temperature of accretion flow (K) | `6.3e11` |
+| `electron_temperature_k` | Electron temperature of accretion flow (K) | `1e9` |
+| `beta` | Plasma beta (ratio of gas to total pressure) | `0.9` |
 
-Fortran uses double-precision notation (`1.d0`); the `convDbl` sub in `jet.pl` converts to float notation if needed. Fix the radio spectrum first by tuning `dotmj`, `p`, `epse`, `epsb` before adjusting other parameters. See Nemmen et al. (2014) §3.4 for the full fitting procedure.
+Set these values in `configs/default.toml` or a copied run-specific TOML file. Fix the radio spectrum first by tuning `mass_loss_edd`, `p`, `epsilon_e`, and `epsilon_b` before adjusting other parameters. See Nemmen et al. (2014) section 3.4 for the full fitting procedure.
+
+## Legacy Reference
+
+The original Fortran 77 base code is available on the `legacy` branch for historical reference.
 
 ## Physics references
 
 The full physics and application of this code are described in detail in two papers included in `docs/`:
 
-- **`docs/spada2001/paper.tex`** — Spada et al. (2001, MNRAS): the internal shock scenario for relativistic jets, including shell dynamics, shock hydrodynamics, synchrotron/SSC/EC emission, and self-absorption. This is the foundational physics paper for `jet.f`.
+- **`docs/spada2001/paper.tex`** — Spada et al. (2001, MNRAS): the internal shock scenario for relativistic jets, including shell dynamics, shock hydrodynamics, synchrotron/SSC/EC emission, and self-absorption.
 - **`docs/nemmen2014/liners.tex`** — Nemmen et al. (2014, MNRAS): application of the jet model to low-luminosity AGN (LINERs), with the fitting procedure (§3.4) and discussion of parameter effects on SEDs (see also the PhD thesis referenced in the README).
