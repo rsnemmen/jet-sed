@@ -12,15 +12,17 @@ This repository computes spectral energy distributions (SEDs) of stationary, rel
 make -C src/   # compiles src/jet.f → src/jet binary using gfortran
 ```
 
-Requirements: `gfortran`, `perl`
+Requirements: `gfortran`, `perl`. Regression tests also need `pytest`, `numpy`, and `matplotlib`; see `requirements-test.txt`.
 
 ## Testing
 
 ```bash
-python3 -m unittest discover -s tests
+python3 -m pytest tests
 ```
 
 The regression suite builds `src/jet`, runs predefined SED cases in temporary directories, and compares each generated `jet1-2.dat` against golden fixtures in `tests/golden/`.
+It prints residual statistics for each case and writes comparison plots plus
+residual CSV tables under `build/test-artifacts/sed-regression/`.
 
 When a numerical change is intentional, regenerate the golden fixtures with:
 

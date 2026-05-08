@@ -14,6 +14,7 @@ Then copy the binary file `jet` to wherever you want.
 - Fortran compiler (e.g., gfortran)
 - Perl
 - Python 3, for regression tests and optional plotting
+- `pytest`, `numpy`, and `matplotlib` for regression tests; see `requirements-test.txt`
 
 # Quick start
 
@@ -33,9 +34,9 @@ Then copy the binary file `jet` to wherever you want.
 
 Run the SED regression suite with:
 
-    python3 -m unittest discover -s tests
+    python3 -m pytest tests
 
-The tests build the Fortran executable, run predefined SED cases in temporary directories, and compare the outputs against golden fixtures in `tests/golden/`. Plotting dependencies are not required for these tests.
+The tests build the Fortran executable, run predefined SED cases in temporary directories, and compare the outputs against golden fixtures in `tests/golden/`. They also print residual statistics and write comparison plots plus residual CSV tables under `build/test-artifacts/sed-regression/`.
 
 When a numerical change is intentional, regenerate the golden fixtures with:
 
