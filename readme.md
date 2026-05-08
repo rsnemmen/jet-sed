@@ -16,7 +16,6 @@ This builds the modern C++ executable. If CMake is available, `make` configures
 - C++17 compiler
 - Python 3.11+ for TOML support via `tomllib`
 - Optional: CMake, NumPy, and Matplotlib
-- Legacy only: Fortran compiler (e.g., gfortran) and Perl
 
 # Quick start
 
@@ -28,9 +27,6 @@ This builds the modern C++ executable. If CMake is available, `make` configures
 3. The output ASCII spectrum is stored in `jet.dat`, the resolved parameters
    are stored in `jet.toml`, and `jet.png` is created when plotting dependencies
    are installed.
-
-To run the legacy Fortran/Perl workflow, build it with `make legacy` and then run
-`src/jet.pl` from the directory that should receive the output files.
 
 ## Parameters
 
@@ -57,17 +53,10 @@ Python driver that reads TOML parameters, runs the C++ engine, writes resolved
 parameters, and optionally plots the SED.
 
 `plot_jet.py`
-Python plotting script for `jet.dat` and either legacy `jet.par` or modern
-`jet.toml`.
-
-`jet.f`
-Legacy Fortran implementation retained as a reference for regression testing.
+Python plotting script for `jet.dat` and `jet.toml`.
 
 `jet.old.f`
 Original code.
-
-`jet.pl`
-Legacy Perl script that drives `jet.f`.
 
 
 
@@ -99,4 +88,3 @@ Physics: Spada et al. 2001 MNRAS; Piran 1999 for the internal shock equations.
 
 Copyright (c) 2016, [Rodrigo Nemmen](http://rodrigonemmen.com), [Feng Yuan](http://center.shao.ac.cn/fyuan/yuan.html).
 [All rights reserved](http://opensource.org/licenses/BSD-2-Clause).
-

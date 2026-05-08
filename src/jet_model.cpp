@@ -8,9 +8,9 @@
 
 namespace {
 
-constexpr double pi_legacy = 3.1416;
+constexpr double pi_model = 3.1416;
 
-double gamma_legacy(double x) {
+double gamma_approx(double x) {
     static constexpr std::array<double, 11> a = {
         0.0000677106, -0.0003442342, 0.0015397681, -0.0024467480,
         0.0109736958, -0.0002109075, 0.0742379071, 0.0815782188,
@@ -43,7 +43,7 @@ double gamma_legacy(double x) {
     return s * t;
 }
 
-double bessel_i_legacy(int n, double x) {
+double bessel_i_approx(int n, double x) {
     static constexpr std::array<double, 7> a = {
         1.0, 3.5156229, 3.0899424, 1.2067492, 0.2659732, 0.0360768, 0.0045813};
     static constexpr std::array<double, 7> b = {
@@ -132,7 +132,7 @@ double bessel_i_legacy(int n, double x) {
     return p;
 }
 
-double bessel_k_legacy(int n, double x) {
+double bessel_k_approx(int n, double x) {
     static constexpr std::array<double, 7> a = {
         -0.57721566, 0.4227842, 0.23069756, 0.0348859, 0.00262698, 0.0001075, 0.0000074};
     static constexpr std::array<double, 7> b = {
@@ -160,7 +160,7 @@ double bessel_k_legacy(int n, double x) {
             for (int i = 5; i >= 0; --i) {
                 p = p * y + a[i];
             }
-            p = p - bessel_i_legacy(0, x) * std::log(x / 2.0);
+            p = p - bessel_i_approx(0, x) * std::log(x / 2.0);
         } else {
             const double y = 2.0 / x;
             p = c[6];
@@ -181,7 +181,7 @@ double bessel_k_legacy(int n, double x) {
         for (int i = 5; i >= 0; --i) {
             p = p * y + b[i];
         }
-        p = p / x + bessel_i_legacy(1, x) * std::log(x / 2.0);
+        p = p / x + bessel_i_approx(1, x) * std::log(x / 2.0);
     } else {
         const double y = 2.0 / x;
         p = d[6];
@@ -363,7 +363,7 @@ JetResult compute_jet_spectrum(const JetParameters& params) {
                 4.0505 / std::pow(xx, 1.0 / 6.0) *
                 (1.0 + 0.4 / std::pow(xx, 0.25) + 0.5316 / std::sqrt(xx)) *
                 std::exp(-1.8899 * std::pow(xx, 0.33333333333));
-            const double fk2 = bessel_k_legacy(2, 1.0 / setae);
+            const double fk2 = bessel_k_approx(2, 1.0 / setae);
             const double jth = nth[i] * 7.68e-30 / std::sqrt(3.0) * nu[j] * fxx / fk2;
 
             double bnu = 0.0;
@@ -389,8 +389,8 @@ JetResult compute_jet_spectrum(const JetParameters& params) {
                     const double y1 = synchrotron_kernel(x1, 210.0);
                     const double y2 = synchrotron_kernel(x2, 210.0);
                     const double hn1 = 2.0 * 3.14 * std::sqrt(3.14) *
-                                       gamma_legacy((pp + 5.0) / 4.0) /
-                                       gamma_legacy((pp + 7.0) / 4.0);
+                                       gamma_approx((pp + 5.0) / 4.0) /
+                                       gamma_approx((pp + 7.0) / 4.0);
                     const double cjp1 = 0.5 * npl * std::sqrt(3.0) / 2.0 * 4.8 * 4.8e-20 / 3.0e10;
                     jpl1 = cjp1 * nub[i] * std::pow(2.0 * nu[j] / 3.0 / nub[i], (1.0 - pp) / 2.0) *
                            hn1 * (y2 - y1);
@@ -403,13 +403,13 @@ JetResult compute_jet_spectrum(const JetParameters& params) {
                     const double y21 = synchrotron_kernel(x21, 210.0);
                     const double y22 = synchrotron_kernel(x22, 210.0);
                     const double hn2 = 2.0 * 3.14 * std::sqrt(3.14) *
-                                       gamma_legacy((pp + 5.0) / 4.0) /
-                                       gamma_legacy((pp + 7.0) / 4.0);
+                                       gamma_approx((pp + 5.0) / 4.0) /
+                                       gamma_approx((pp + 7.0) / 4.0);
                     const double cjp2 = 0.5 * npl * std::sqrt(3.0) / 2.0 * 4.8 * 4.8e-20 / 3.0e10;
                     jpl2 = cjp2 * nub[i] * std::pow(2.0 * nu[j] / 3.0 / nub[i], (1.0 - pp) / 2.0) *
                            hn2 * (y22 - y21);
                 }
-                jpl = (jpl1 + jpl2) / 4.0 / pi_legacy;
+                jpl = (jpl1 + jpl2) / 4.0 / pi_model;
                 if (nu[j] < numin[i]) {
                     pp = 2.01;
                     npl = npl0[i] * (p - 1.0) * gamac[i] * std::pow(gamin[i], 1.0 - p);
@@ -426,8 +426,8 @@ JetResult compute_jet_spectrum(const JetParameters& params) {
                     const double y1 = synchrotron_kernel(x1, 110.0);
                     const double y2 = synchrotron_kernel(x2, 110.0);
                     const double hn1 = 2.0 * 3.14 * std::sqrt(3.14) *
-                                       gamma_legacy((pp + 5.0) / 4.0) /
-                                       gamma_legacy((pp + 7.0) / 4.0);
+                                       gamma_approx((pp + 5.0) / 4.0) /
+                                       gamma_approx((pp + 7.0) / 4.0);
                     const double cjp1 = 0.5 * npl * std::sqrt(3.0) / 2.0 * 4.8 * 4.8e-20 / 3.0e10;
                     jpl1 = cjp1 * nub[i] * std::pow(2.0 * nu[j] / 3.0 / nub[i], (1.0 - pp) / 2.0) *
                            hn1 * (y2 - y1);
@@ -439,14 +439,14 @@ JetResult compute_jet_spectrum(const JetParameters& params) {
                     const double x22 = nu[j] / (1.5 * gamamax[i] * gamamax[i] * nub[i] * 0.5);
                     const double y21 = synchrotron_kernel(x21, 110.0);
                     const double y22 = synchrotron_kernel(x22, 110.0);
-                    const double hn2 = 2.0 * pi_legacy * std::sqrt(3.14) *
-                                       gamma_legacy((pp + 5.0) / 4.0) /
-                                       gamma_legacy((pp + 7.0) / 4.0);
+                    const double hn2 = 2.0 * pi_model * std::sqrt(3.14) *
+                                       gamma_approx((pp + 5.0) / 4.0) /
+                                       gamma_approx((pp + 7.0) / 4.0);
                     const double cjp2 = 0.5 * npl * std::sqrt(3.0) / 2.0 * 4.8 * 4.8e-20 / 3.0e10;
                     jpl2 = cjp2 * nub[i] * std::pow(2.0 * nu[j] / 3.0 / nub[i], (1.0 - pp) / 2.0) *
                            hn2 * (y22 - y21);
                 }
-                jpl = (jpl1 + jpl2) / 4.0 / pi_legacy;
+                jpl = (jpl1 + jpl2) / 4.0 / pi_model;
                 if (nu[j] < nuc[i]) {
                     pp = p;
                     npl = npl0[i] * (p - 1.0);
@@ -456,11 +456,11 @@ JetResult compute_jet_spectrum(const JetParameters& params) {
                 }
             }
 
-            const double capl = std::sqrt(3.0 * pi_legacy) / 8.0 * std::pow(3.0, pp / 2.0) *
+            const double capl = std::sqrt(3.0 * pi_model) / 8.0 * std::pow(3.0, pp / 2.0) *
                                 (pp - 1.0) / 9.1e-28 *
-                                gamma_legacy((3.0 * pp + 2.0) / 12.0) *
-                                gamma_legacy((3.0 * pp + 22.0) / 12.0) *
-                                gamma_legacy((6.0 + pp) / 4.0) / gamma_legacy((8.0 + pp) / 4.0);
+                                gamma_approx((3.0 * pp + 2.0) / 12.0) *
+                                gamma_approx((3.0 * pp + 22.0) / 12.0) *
+                                gamma_approx((6.0 + pp) / 4.0) / gamma_approx((8.0 + pp) / 4.0);
             const double apl =
                 capl * 7.68e-30 * npl * std::pow(nub[i] / nu[j], (pp + 4.0) / 2.0) / nu[j];
             const double source = ((1.0 - xi) * jth + jpl) / (ath + apl);

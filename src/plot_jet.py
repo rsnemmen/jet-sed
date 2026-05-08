@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Plot jet SED from jet.dat with parameters from legacy or TOML parameters."""
+"""Plot jet SED from jet.dat with parameters from TOML."""
 
 import argparse
-import re
 import tomllib
 import matplotlib
 matplotlib.use('Agg')
@@ -25,48 +24,16 @@ PARAM_LABELS = {
     'beta':   ('β',        ''),
 }
 
-LEGACY_PARAM_NAMES = {
-    'm': 'mass_1e6_msun',
-    'dotmj': 'mass_loss_edd',
-    'epse': 'epsilon_e',
-    'epsb': 'epsilon_b',
-    'phi': 'half_opening_angle_deg',
-    'gammaj': 'lorentz_factor',
-    'xie': 'xi_e',
-    'z0': 'z0_rs',
-    'theta': 'viewing_angle_deg',
-    'ti': 'ion_temperature_k',
-    'te': 'electron_temperature_k',
-    'beta': 'beta',
-    'p': 'p',
-}
-
 
 def parse_par(path):
-    if path.endswith('.toml'):
-        with open(path, 'rb') as f:
-            raw = tomllib.load(f)
-        params = {}
-        for section in raw.values():
-            if isinstance(section, dict):
-                for name, value in section.items():
-                    if name in PARAM_LABELS:
-                        params[name] = float(value)
-        return params
-
+    with open(path, 'rb') as f:
+        raw = tomllib.load(f)
     params = {}
-    pat = re.compile(r'^\s*\$(\w+)\s*=\s*"([^"]+)"')
-    with open(path) as f:
-        for line in f:
-            m = pat.match(line)
-            if m:
-                name, raw = m.group(1), m.group(2)
-                name = LEGACY_PARAM_NAMES.get(name, name)
+    for section in raw.values():
+        if isinstance(section, dict):
+            for name, value in section.items():
                 if name in PARAM_LABELS:
-                    try:
-                        params[name] = float(raw.replace('d', 'e').replace('D', 'e'))
-                    except ValueError:
-                        params[name] = raw
+                    params[name] = float(value)
     return params
 
 
@@ -118,7 +85,7 @@ def plot_sed(data_path, par_path, out_path):
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--data', default='jet.dat')
-    p.add_argument('--par',  default='jet.par')
+    p.add_argument('--par',  default='jet.toml')
     p.add_argument('--out',  default='jet.png')
     args = p.parse_args()
     plot_sed(args.data, args.par, args.out)

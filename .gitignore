@@ -7,7 +7,7 @@ src/jet
 src/jet_cpp
 
 jet.dat
-jet.par
+jet.toml
 jet.png
 jetl.dat
 jetw.dat

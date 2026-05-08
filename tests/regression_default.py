@@ -24,8 +24,8 @@ DEFAULT_ARGS = [
     "--xi-e", "0.1",
 ]
 
-# Anchors from the legacy Fortran default run. They intentionally use the
-# printed precision of jet.dat, not hidden high-precision intermediates.
+# Anchors from the pre-port default run. They intentionally use the printed
+# precision of jet.dat, not hidden high-precision intermediates.
 EXPECTED_ROWS = {
     1: (8.2, 35.9632),
     20: (10.1, 38.3823),

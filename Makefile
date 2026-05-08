@@ -1,4 +1,4 @@
-.PHONY: all clean test legacy
+.PHONY: all clean test
 
 all:
 	@if command -v cmake >/dev/null 2>&1; then \
@@ -18,6 +18,3 @@ test: all
 	else \
 		python3 tests/regression_default.py --engine src/jet_cpp; \
 	fi
-
-legacy:
-	$(MAKE) -C src legacy
