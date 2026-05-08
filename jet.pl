@@ -92,6 +92,14 @@ system("awk 'NR>18 && NR<53' jet.pl > $parfile") == 0 or
     die "Cannot create parameter file. \n";
 print "\nCreated parameter file: $parfile \n";
 
+# Generates SED plot
+my $plot_script = "$script_dir/plot_jet.py";
+if (-e $plot_script) {
+    system("python3 $plot_script") == 0
+        or warn "Plot generation failed (jet.png not created).\n";
+    print "\nCreated plot file: jet.png \n" if -e "jet.png";
+}
+
 
 
 
