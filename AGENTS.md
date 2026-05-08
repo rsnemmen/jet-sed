@@ -1,0 +1,43 @@
+# Repository Guidelines
+
+## Project Structure & Module Organization
+
+This repository computes spectral energy distributions (SEDs) for relativistic jets.
+
+- `src/jet.f`: Fortran 77 numerical model.
+- `src/jet.pl`: Perl driver that supplies model parameters, runs the binary, and writes outputs.
+- `src/plot_jet.py`: Python plotting script for `jet.dat` and `jet.par`.
+- `src/Makefile`: Builds the native `src/jet` executable.
+- `examples/`: Reference parameter files, precomputed spectra, IDL plotting scripts, and generated plots.
+- `spectra/`: Observed multi-wavelength spectra used for fitting.
+- `docs/`: Physics references and paper assets.
+- Root-level `jet.dat`, `jet.par`, and `jet.png`: generated outputs from recent runs.
+
+## Build, Test, and Development Commands
+
+- `make -C src`: Compile `src/jet.f` into `src/jet` using `gfortran`.
+- `make -C src clean`: Remove Fortran build artifacts.
+- `./src/jet.pl`: Run the model from the current output directory. Produces `jet.dat`, `jet.par`, and, if Python dependencies are installed, `jet.png`.
+- `python3 src/plot_jet.py --data jet.dat --par jet.par --out jet.png`: Regenerate the SED plot from existing output files.
+
+Requirements are `gfortran`, `perl`, `python3`, `numpy`, and `matplotlib`.
+
+## Coding Style & Naming Conventions
+
+Preserve the existing mixed-language style. For Fortran, keep fixed-format Fortran 77 conventions unless deliberately modernizing a contained routine. For Perl, keep parameter names aligned with the physics variables in `src/jet.pl` (`$dotmj`, `$gammaj`, `$epsb`). For Python, follow PEP 8, use clear function names such as `parse_par` and `plot_sed`, and keep plotting behavior non-interactive with the `Agg` backend.
+
+Use ASCII in comments unless a file already uses scientific symbols for labels or plot text.
+
+## Testing Guidelines
+
+There is no formal automated test suite. For numerical changes, run `make -C src` and then `./src/jet.pl` from a scratch/output directory. Compare the shape and finite values of `jet.dat` against known examples, and regenerate `jet.png` to catch plotting or parsing regressions. For Python-only changes, run `python3 src/plot_jet.py --data jet.dat --par jet.par --out jet.png`.
+
+## Commit & Pull Request Guidelines
+
+Git history uses short, imperative summaries, for example `move source files into src/` and `add Python SED plotter that auto-runs after jet.pl`. Keep commit messages concise and behavior-focused.
+
+Pull requests should describe the scientific or workflow impact, list commands run, and mention changed generated outputs. Include before/after plots when model behavior or plotting changes.
+
+## Agent-Specific Instructions
+
+Do not overwrite generated data or example spectra casually. Treat `examples/` and `spectra/` as reference material unless the task explicitly updates them. Keep edits scoped, and document any change that affects numerical output.
