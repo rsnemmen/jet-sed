@@ -13,6 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = REPO_ROOT / "src"
 JET_BINARY = SRC_DIR / "jet"
 GOLDEN_DIR = Path(__file__).resolve().parent / "golden"
+ARTIFACT_DIR = REPO_ROOT / "build" / "test-artifacts" / "sed-regression"
 
 
 PARAMETER_ORDER = (

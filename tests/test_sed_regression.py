@@ -12,10 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 
-from sed_cases import GOLDEN_DIR, REPO_ROOT, SED_CASES, build_jet, run_case
-
-
-ARTIFACT_DIR = REPO_ROOT / "build" / "test-artifacts" / "sed-regression"
+from sed_cases import ARTIFACT_DIR, GOLDEN_DIR, SED_CASES, build_jet, run_case
 
 
 @pytest.fixture(scope="session", autouse=True)
