@@ -13,6 +13,7 @@ Then copy the binary file `jet` to wherever you want.
 
 - Fortran compiler (e.g., gfortran)
 - Perl
+- Python 3, for regression tests and optional plotting
 
 # Quick start
 
@@ -27,6 +28,18 @@ Then copy the binary file `jet` to wherever you want.
        /path/to/repo/src/jet.pl
 
    This writes the spectrum to `jet.dat`, stores the model parameters in `jet.par`, and, if Python plotting dependencies are installed, creates `jet.png`.
+
+# Testing
+
+Run the SED regression suite with:
+
+    python3 -m unittest discover -s tests
+
+The tests build the Fortran executable, run predefined SED cases in temporary directories, and compare the outputs against golden fixtures in `tests/golden/`. Plotting dependencies are not required for these tests.
+
+When a numerical change is intentional, regenerate the golden fixtures with:
+
+    python3 tests/update_golden.py
 
 ## Parameters
 
@@ -87,4 +100,3 @@ Physics: Spada et al. 2001 MNRAS; Piran 1999 for the internal shock equations.
 
 Copyright (c) 2016, [Rodrigo Nemmen](http://rodrigonemmen.com), [Feng Yuan](http://center.shao.ac.cn/fyuan/yuan.html).
 [All rights reserved](http://opensource.org/licenses/BSD-2-Clause).
-

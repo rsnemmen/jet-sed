@@ -8,6 +8,7 @@ This repository computes spectral energy distributions (SEDs) for relativistic j
 - `src/jet.pl`: Perl driver that supplies model parameters, runs the binary, and writes outputs.
 - `src/plot_jet.py`: Python plotting script for `jet.dat` and `jet.par`.
 - `src/Makefile`: Builds the native `src/jet` executable.
+- `tests/`: `unittest` SED regression suite and golden-output fixtures.
 - `examples/`: Reference parameter files, precomputed spectra, IDL plotting scripts, and generated plots.
 - `spectra/`: Observed multi-wavelength spectra used for fitting.
 - `docs/`: Physics references and paper assets.
@@ -18,6 +19,7 @@ This repository computes spectral energy distributions (SEDs) for relativistic j
 
 - `make -C src`: Compile `src/jet.f` into `src/jet` using `gfortran`.
 - `make -C src clean`: Remove Fortran build artifacts.
+- `python3 -m unittest discover -s tests`: Run the SED regression suite.
 - `./src/jet.pl`: Run the model from the current output directory. Produces `jet.dat`, `jet.par`, and, if Python dependencies are installed, `jet.png`.
 - `python3 src/plot_jet.py --data jet.dat --par jet.par --out jet.png`: Regenerate the SED plot from existing output files.
 
@@ -31,7 +33,9 @@ Use ASCII in comments unless a file already uses scientific symbols for labels o
 
 ## Testing Guidelines
 
-There is no formal automated test suite. For numerical changes, run `make -C src` and then `./src/jet.pl` from a scratch/output directory. Compare the shape and finite values of `jet.dat` against known examples, and regenerate `jet.png` to catch plotting or parsing regressions. For Python-only changes, run `python3 src/plot_jet.py --data jet.dat --par jet.par --out jet.png`.
+The automated regression suite is in `tests/`. Run `python3 -m unittest discover -s tests` to build `src/jet`, execute predefined SED cases in temporary directories, and compare each generated `jet1-2.dat` against golden fixtures under `tests/golden/`. The tests check row counts, two-column shape, increasing frequency grids, finite values, and numerical agreement within tolerance.
+
+When a numerical change is intentional, regenerate the golden fixtures with `python3 tests/update_golden.py` and review the resulting `tests/golden/*/jet.dat` and `params.json` changes. For Python-only plotting changes, run `python3 src/plot_jet.py --data jet.dat --par jet.par --out jet.png`.
 
 ## Commit & Pull Request Guidelines
 

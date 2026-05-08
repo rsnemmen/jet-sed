@@ -14,6 +14,20 @@ make -C src/   # compiles src/jet.f → src/jet binary using gfortran
 
 Requirements: `gfortran`, `perl`
 
+## Testing
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+The regression suite builds `src/jet`, runs predefined SED cases in temporary directories, and compares each generated `jet1-2.dat` against golden fixtures in `tests/golden/`.
+
+When a numerical change is intentional, regenerate the golden fixtures with:
+
+```bash
+python3 tests/update_golden.py
+```
+
 ## Running the model
 
 1. Edit `src/jet.pl`: set model parameters
