@@ -1,0 +1,34 @@
+{
+  "description": "Steeper non-thermal electron power-law index.",
+  "name": "p_2p5",
+  "parameters": {
+    "beta": "0.9",
+    "dotmj": "3d-7",
+    "epsb": "1d-2",
+    "epse": "1d-1",
+    "gammaj": "10d0",
+    "m": "3.2d2",
+    "p": "2.5d0",
+    "phi": "5.73d0",
+    "te": "1d9",
+    "theta": "30d0",
+    "ti": "6.3d11",
+    "xie": "0.1d0",
+    "z0": "10d0"
+  },
+  "stdin_order": [
+    "m",
+    "ti",
+    "te",
+    "beta",
+    "dotmj",
+    "phi",
+    "theta",
+    "gammaj",
+    "z0",
+    "p",
+    "epse",
+    "epsb",
+    "xie"
+  ]
+}

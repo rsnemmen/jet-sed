@@ -1,0 +1,134 @@
+"""Shared SED regression case definitions and helpers."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+from dataclasses import dataclass, replace
+from pathlib import Path
+from typing import Iterable
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SRC_DIR = REPO_ROOT / "src"
+JET_BINARY = SRC_DIR / "jet"
+GOLDEN_DIR = Path(__file__).resolve().parent / "golden"
+
+
+PARAMETER_ORDER = (
+    "m",
+    "ti",
+    "te",
+    "beta",
+    "dotmj",
+    "phi",
+    "theta",
+    "gammaj",
+    "z0",
+    "p",
+    "epse",
+    "epsb",
+    "xie",
+)
+
+
+@dataclass(frozen=True)
+class SedCase:
+    """A complete stdin parameter set for one jet SED run."""
+
+    name: str
+    description: str
+    m: str = "3.2d2"
+    ti: str = "6.3d11"
+    te: str = "1d9"
+    beta: str = "0.9"
+    dotmj: str = "3d-7"
+    phi: str = "5.73d0"
+    theta: str = "30d0"
+    gammaj: str = "10d0"
+    z0: str = "10d0"
+    p: str = "2.2d0"
+    epse: str = "1d-1"
+    epsb: str = "1d-2"
+    xie: str = "0.1d0"
+
+    def stdin(self) -> str:
+        return "".join(f"{getattr(self, name)}\n" for name in PARAMETER_ORDER)
+
+    def as_json(self) -> dict[str, object]:
+        return {
+            "name": self.name,
+            "description": self.description,
+            "parameters": {name: getattr(self, name) for name in PARAMETER_ORDER},
+            "stdin_order": list(PARAMETER_ORDER),
+        }
+
+
+BASELINE = SedCase(
+    name="baseline_src_jet_pl",
+    description="Current src/jet.pl parameter set.",
+)
+
+
+SED_CASES = (
+    BASELINE,
+    replace(
+        BASELINE,
+        name="mdotjet_1e-6",
+        description="Higher jet mass-loss rate, following the thesis mdotjet sweep.",
+        dotmj="1d-6",
+    ),
+    replace(
+        BASELINE,
+        name="p_2p5",
+        description="Steeper non-thermal electron power-law index.",
+        p="2.5d0",
+    ),
+    replace(
+        BASELINE,
+        name="epsb_0p15",
+        description="Larger magnetic-field energy fraction.",
+        epsb="0.15d0",
+    ),
+)
+
+
+def build_jet() -> None:
+    subprocess.run(["make", "-C", str(SRC_DIR)], cwd=REPO_ROOT, check=True)
+
+
+def run_case(case: SedCase, output_dir: Path) -> subprocess.CompletedProcess[str]:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    result = subprocess.run(
+        [str(JET_BINARY)],
+        input=case.stdin(),
+        text=True,
+        cwd=output_dir,
+        check=True,
+        capture_output=True,
+    )
+    output_path = output_dir / "jet1-2.dat"
+    if not output_path.exists():
+        raise FileNotFoundError(f"{case.name} did not create {output_path}")
+    return result
+
+
+def write_case_metadata(case: SedCase, directory: Path) -> None:
+    metadata_path = directory / "params.json"
+    metadata_path.write_text(
+        json.dumps(case.as_json(), indent=2, sort_keys=True) + "\n",
+        encoding="ascii",
+    )
+
+
+def cases_by_name() -> dict[str, SedCase]:
+    return {case.name: case for case in SED_CASES}
+
+
+def iter_data_rows(path: Path) -> Iterable[tuple[float, float]]:
+    with path.open(encoding="ascii") as handle:
+        for line_number, line in enumerate(handle, start=1):
+            fields = line.split()
+            if len(fields) != 2:
+                raise ValueError(f"{path}:{line_number} has {len(fields)} columns")
+            yield float(fields[0]), float(fields[1])
