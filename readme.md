@@ -48,10 +48,6 @@ I usually set the black hole mass to the empirical estimate and begin with the i
 
 For a more complete description of the fit procedure, see section 3.4 in Nemmen et al. 2014. Section 3.2.3 in Nemmen (2009, PhD thesis) illustrates the effect of changing the jet parameters in the SEDs.
 
-Several examples of input parameter files are included in the `examples` folder, along with `IDL` scripts (ugh).
-
-
-
 # Software 
 
 ## List of codes and their functions
@@ -70,14 +66,6 @@ jet.pl
 
 `jet.pl`
 Perl script that drives `jet.f`.
-
-
-
-## Description of folders
-
-`./examples`
-  Folder that contains several different models computed with different parameters, to learn about the effect of the parameters on the SED.
-
 
 # References
 

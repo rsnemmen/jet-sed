@@ -24,4 +24,4 @@ python3 tests/update_golden.py
 
 The golden files are generated from the current `src/jet.f` executable in
 temporary directories. They do not use or overwrite root-level `jet.dat`,
-`jet.par`, `jet.png`, or files under `examples/`.
+`jet.par`, or `jet.png`.

@@ -46,8 +46,6 @@ src/jet.pl  →  src/jet.f (via stdin pipe)  →  jet1-2.dat  →  renamed to je
 - **`src/jet.f`**: Fortran 77 code. Reads 13 parameters from stdin, integrates emission over 100 jet zones (logarithmically spaced from `z0` outward), and for each zone computes synchrotron emission from both thermal and power-law electrons over 130 frequency bins. Writes `log10(ν)` vs `log10(νLν)` to `jet1-2.dat`. Internal functions: `mgam1` (gamma function), `mbsl3`/`mbsl4` (modified Bessel functions), `lagr13` (Lagrange interpolation for synchrotron kernel).
 - **`src/jet.pl`**: Perl driver. Holds all physical parameters, pipes them to `jet.f` in the required order, renames output, benchmarks runtime, saves a copy of the parameter block to `jet.par`, then calls `plot_jet.py`.
 - **`src/plot_jet.py`**: Python script. Reads `jet.dat` and `jet.par`, plots the SED with parameters in a legend box, saves `jet.png`.
-- **`spectra/`**: Observed multi-wavelength data for LLAGN (M81, M87, NGC 3379, etc.) used for fitting.
-- **`examples/`**: Parameter files (`.par`) and pre-computed `.dat` outputs showing the effect of varying individual parameters (`epsb`, `epse`, `gamma`, `mass`, `mdot`, `p`, `te`, `ti`). IDL scripts (`.pro`) plot these comparisons.
 
 ## Parameters (set in `src/jet.pl`)
 
