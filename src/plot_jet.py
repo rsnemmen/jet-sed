@@ -75,9 +75,9 @@ def plot_sed(data_path, par_path, out_path):
     if params:
         lines = [format_param(k, v) for k, v in params.items() if k in PARAM_LABELS]
         box_text = '\n'.join(lines)
-        ax.text(0.03, 0.97, box_text,
+        ax.text(0.97, 0.03, box_text,
                 transform=ax.transAxes,
-                va='top', ha='left',
+                va='bottom', ha='right',
                 fontsize=8, family='monospace',
                 bbox=dict(boxstyle='round,pad=0.4', fc='white', ec='0.7', alpha=0.85))
 
