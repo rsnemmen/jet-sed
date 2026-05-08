@@ -88,7 +88,7 @@ $dbench = timediff($bench1, $bench0);
 print "\nThe code took: ", timestr($dbench),"\n";
 
 # Creates text file with parameters used
-system("awk 'NR>18 && NR<53' jet.pl > $parfile") == 0 or 
+system(qq(awk 'NR>18 && NR<53' "$0" > $parfile)) == 0 or
     die "Cannot create parameter file. \n";
 print "\nCreated parameter file: $parfile \n";
 

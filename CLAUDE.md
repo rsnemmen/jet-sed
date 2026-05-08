@@ -9,17 +9,17 @@ This repository computes spectral energy distributions (SEDs) of stationary, rel
 ## Build
 
 ```bash
-make        # compiles jet.f → jet binary using gfortran
+make -C src/   # compiles src/jet.f → src/jet binary using gfortran
 ```
 
 Requirements: `gfortran`, `perl`
 
 ## Running the model
 
-1. Edit `jet.pl`: set model parameters and `$jetbinary` path
-2. From the output directory, run `./jet.pl`
+1. Edit `src/jet.pl`: set model parameters
+2. From the output directory, run `./src/jet.pl`
 
-Output: `jet.dat` (SED, two-column ASCII: log10 ν, log10 νLν) and `jet.par` (parameter record)
+Output: `jet.dat` (SED, two-column ASCII: log10 ν, log10 νLν), `jet.par` (parameter record), and `jet.png` (SED plot)
 
 **Known issue**: The natively compiled `jet` binary currently produces nonsensical SEDs (open bug). The workaround in `jet.pl` runs the Windows-compiled `jet.exe` via `wine`:
 ```perl
@@ -30,15 +30,16 @@ Change this to `$jetbinary="./jet"` once the Fortran compilation bug is resolved
 ## Architecture
 
 ```
-jet.pl  →  jet.f (via stdin pipe)  →  jet1-2.dat  →  renamed to jet.dat
+src/jet.pl  →  src/jet.f (via stdin pipe)  →  jet1-2.dat  →  renamed to jet.dat  →  jet.png
 ```
 
-- **`jet.f`**: Fortran 77 code. Reads 13 parameters from stdin, integrates emission over 100 jet zones (logarithmically spaced from `z0` outward), and for each zone computes synchrotron emission from both thermal and power-law electrons over 130 frequency bins. Writes `log10(ν)` vs `log10(νLν)` to `jet1-2.dat`. Internal functions: `mgam1` (gamma function), `mbsl3`/`mbsl4` (modified Bessel functions), `lagr13` (Lagrange interpolation for synchrotron kernel).
-- **`jet.pl`**: Perl driver. Holds all physical parameters, pipes them to `jet.f` in the required order, renames output, benchmarks runtime, and saves a copy of the parameter block to `jet.par`.
+- **`src/jet.f`**: Fortran 77 code. Reads 13 parameters from stdin, integrates emission over 100 jet zones (logarithmically spaced from `z0` outward), and for each zone computes synchrotron emission from both thermal and power-law electrons over 130 frequency bins. Writes `log10(ν)` vs `log10(νLν)` to `jet1-2.dat`. Internal functions: `mgam1` (gamma function), `mbsl3`/`mbsl4` (modified Bessel functions), `lagr13` (Lagrange interpolation for synchrotron kernel).
+- **`src/jet.pl`**: Perl driver. Holds all physical parameters, pipes them to `jet.f` in the required order, renames output, benchmarks runtime, saves a copy of the parameter block to `jet.par`, then calls `plot_jet.py`.
+- **`src/plot_jet.py`**: Python script. Reads `jet.dat` and `jet.par`, plots the SED with parameters in a legend box, saves `jet.png`.
 - **`spectra/`**: Observed multi-wavelength data for LLAGN (M81, M87, NGC 3379, etc.) used for fitting.
 - **`examples/`**: Parameter files (`.par`) and pre-computed `.dat` outputs showing the effect of varying individual parameters (`epsb`, `epse`, `gamma`, `mass`, `mdot`, `p`, `te`, `ti`). IDL scripts (`.pro`) plot these comparisons.
 
-## Parameters (set in `jet.pl`)
+## Parameters (set in `src/jet.pl`)
 
 | Variable | Description | Typical start |
 |----------|-------------|---------------|
