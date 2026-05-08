@@ -489,7 +489,7 @@ void write_spectrum(const std::string& path, const std::vector<SpectrumPoint>& s
     if (!out) {
         throw std::runtime_error("cannot open output spectrum: " + path);
     }
-    out << std::uppercase << std::scientific << std::setprecision(6);
+    out << std::uppercase << std::scientific << std::setprecision(5);
     for (const auto& point : spectrum) {
         out << std::setw(15) << point.log_nu_hz << std::setw(15) << point.log_nu_lnu_erg_s << '\n';
     }

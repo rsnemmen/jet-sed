@@ -40,4 +40,9 @@ if(Python3_Interpreter_FOUND)
       ${CMAKE_SOURCE_DIR}/tests/regression_default.py
       --engine $<TARGET_FILE:jet_cpp>
   )
+  add_test(
+    NAME jet_cpp_golden_sed_regression
+    COMMAND ${Python3_EXECUTABLE} -m pytest
+      ${CMAKE_SOURCE_DIR}/tests/test_sed_regression.py
+  )
 endif()

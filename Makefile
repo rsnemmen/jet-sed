@@ -17,4 +17,5 @@ test: all
 		ctest --test-dir build --output-on-failure; \
 	else \
 		python3 tests/regression_default.py --engine src/jet_cpp; \
+		python3 -m pytest tests/test_sed_regression.py; \
 	fi
