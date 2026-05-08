@@ -59,3 +59,4 @@ The full physics and application of this code are described in detail in two pap
 
 - **`docs/spada2001/paper.tex`** — Spada et al. (2001, MNRAS): the internal shock scenario for relativistic jets, including shell dynamics, shock hydrodynamics, synchrotron/SSC/EC emission, and self-absorption. This is the foundational physics paper for `jet.f`.
 - **`docs/nemmen2014/liners.tex`** — Nemmen et al. (2014, MNRAS): application of the jet model to low-luminosity AGN (LINERs), with the fitting procedure (§3.4) and discussion of parameter effects on SEDs (see also the PhD thesis referenced in the README).
+- **`docs/tese/tese-sed.tex`** — PhD thesis chapter, in Brazilian Portuguese, with additional model and physics context, including the section "Escolha dos parâmetros e efeito destes nos espectros" on parameter choices and their effects on SEDs.

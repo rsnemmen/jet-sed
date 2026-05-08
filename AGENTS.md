@@ -11,6 +11,7 @@ This repository computes spectral energy distributions (SEDs) for relativistic j
 - `examples/`: Reference parameter files, precomputed spectra, IDL plotting scripts, and generated plots.
 - `spectra/`: Observed multi-wavelength spectra used for fitting.
 - `docs/`: Physics references and paper assets.
+- `docs/tese/tese-sed.tex`: PhD thesis chapter, in Brazilian Portuguese, with more model and physics context, including parameter choices and their effects on spectra.
 - Root-level `jet.dat`, `jet.par`, and `jet.png`: generated outputs from recent runs.
 
 ## Build, Test, and Development Commands
