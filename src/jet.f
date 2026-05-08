@@ -9,8 +9,8 @@ c the internal shock equations
      $		numin(200),nulu(200),tau(200),flux(200),npl0(200),nth(200)
      $		,x0(20),y0(20)
 
-	double precision m,mui,mue,mp,npl,npl0,nu,nnu,nth,nub,nuc,numin,jpl1,
-     $		jpl2,jpl,jth,nulu,mgam1,mbsl4
+	double precision m,mui,mue,mp,npl,npl0,nu,nnu,nth,nub,nuc
+	double precision numin,jpl1,jpl2,jpl,jth,nulu,mgam1,mbsl4
 
 
 	open(23,file='jet1-2.dat')
@@ -86,6 +86,10 @@ c *** filling factor of the shoch or reconnection sheet
 c	f=1.d-0
 
 	switch=1.d0
+
+	do 12 j=1,130
+	flux(j)=0.d0
+12	continue
 
 	do 11 i=1,100
 	z(0)=z0
@@ -674,4 +678,3 @@ C IT IS CORRECT!!!!!!!!!!!!!!!
 60      y=y+p2*y0(j)
         return
         end
-
