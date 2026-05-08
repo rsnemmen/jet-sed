@@ -1,31 +1,59 @@
 #!/usr/bin/env python3
-"""Plot jet SED from jet.dat with parameters from jet.par."""
+"""Plot jet SED from jet.dat with parameters from legacy or TOML parameters."""
 
 import argparse
 import re
+import tomllib
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
 PARAM_LABELS = {
-    'm':      ('M',        '×10⁶ M☉'),
-    'dotmj':  ('ṁ_jet',    'Ṁ_Edd'),
+    'mass_1e6_msun': ('M', '×10⁶ M☉'),
+    'mass_loss_edd': ('ṁ_jet', 'Ṁ_Edd'),
     'p':      ('p',        ''),
-    'epse':   ('ε_e',      ''),
-    'epsb':   ('ε_B',      ''),
-    'phi':    ('φ',        '°'),
-    'gammaj': ('Γ_jet',    ''),
-    'xie':    ('ξ_e',      ''),
-    'z0':     ('z₀',       'r_s'),
-    'theta':  ('θ',        '°'),
-    'ti':     ('T_i',      'K'),
-    'te':     ('T_e',      'K'),
+    'epsilon_e': ('ε_e', ''),
+    'epsilon_b': ('ε_B', ''),
+    'half_opening_angle_deg': ('φ', '°'),
+    'lorentz_factor': ('Γ_jet', ''),
+    'xi_e': ('ξ_e', ''),
+    'z0_rs': ('z₀', 'r_s'),
+    'viewing_angle_deg': ('θ', '°'),
+    'ion_temperature_k': ('T_i', 'K'),
+    'electron_temperature_k': ('T_e', 'K'),
     'beta':   ('β',        ''),
+}
+
+LEGACY_PARAM_NAMES = {
+    'm': 'mass_1e6_msun',
+    'dotmj': 'mass_loss_edd',
+    'epse': 'epsilon_e',
+    'epsb': 'epsilon_b',
+    'phi': 'half_opening_angle_deg',
+    'gammaj': 'lorentz_factor',
+    'xie': 'xi_e',
+    'z0': 'z0_rs',
+    'theta': 'viewing_angle_deg',
+    'ti': 'ion_temperature_k',
+    'te': 'electron_temperature_k',
+    'beta': 'beta',
+    'p': 'p',
 }
 
 
 def parse_par(path):
+    if path.endswith('.toml'):
+        with open(path, 'rb') as f:
+            raw = tomllib.load(f)
+        params = {}
+        for section in raw.values():
+            if isinstance(section, dict):
+                for name, value in section.items():
+                    if name in PARAM_LABELS:
+                        params[name] = float(value)
+        return params
+
     params = {}
     pat = re.compile(r'^\s*\$(\w+)\s*=\s*"([^"]+)"')
     with open(path) as f:
@@ -33,6 +61,7 @@ def parse_par(path):
             m = pat.match(line)
             if m:
                 name, raw = m.group(1), m.group(2)
+                name = LEGACY_PARAM_NAMES.get(name, name)
                 if name in PARAM_LABELS:
                     try:
                         params[name] = float(raw.replace('d', 'e').replace('D', 'e'))

@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+build/
+src/jet
+src/jet_cpp
+
+jet.dat
+jet.par
+jet.png
+jetl.dat
+jetw.dat

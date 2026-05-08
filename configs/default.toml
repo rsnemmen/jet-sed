@@ -1,0 +1,20 @@
+[black_hole]
+mass_1e6_msun = 3.2e2
+
+[accretion]
+ion_temperature_k = 6.3e11
+electron_temperature_k = 1e9
+beta = 0.9
+
+[jet]
+mass_loss_edd = 3e-7
+half_opening_angle_deg = 5.73
+viewing_angle_deg = 30.0
+lorentz_factor = 10.0
+z0_rs = 10.0
+
+[electrons]
+p = 2.2
+epsilon_e = 0.1
+epsilon_b = 0.01
+xi_e = 0.1

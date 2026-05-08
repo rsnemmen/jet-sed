@@ -7,18 +7,30 @@ Routines to compute the spectral energy distributions of relativistic jets.
 
     make
 
-Then copy the binary file `jet` to wherever you want.
+This builds the modern C++ executable. If CMake is available, `make` configures
+`build/jet_cpp`; otherwise it falls back to `make -C src` and creates
+`src/jet_cpp`.
 
 ## Requirements
 
-- Fortran compiler (e.g., gfortran)
-- Perl
+- C++17 compiler
+- Python 3.11+ for TOML support via `tomllib`
+- Optional: CMake, NumPy, and Matplotlib
+- Legacy only: Fortran compiler (e.g., gfortran) and Perl
 
 # Quick start
 
-1. edit `jet.pl`, change model parameters and adjust the path to the executables (variable `$jetbinary`) 
-2. cd to the directory that will contain the SED
-3. run `jet.pl` to compute the SED. The output ASCII file will be stored in `jet.dat` and the model parameters will be stored for reference in `jet.par` 
+1. Edit `configs/default.toml` or copy it to a new run-specific TOML file.
+2. Run the model:
+
+       python3 src/run_jet.py configs/default.toml --out-dir runs/default
+
+3. The output ASCII spectrum is stored in `jet.dat`, the resolved parameters
+   are stored in `jet.toml`, and `jet.png` is created when plotting dependencies
+   are installed.
+
+To run the legacy Fortran/Perl workflow, build it with `make legacy` and then run
+`src/jet.pl` from the directory that should receive the output files.
 
 ## Parameters
 
@@ -34,20 +46,28 @@ Several examples of input parameter files are included in the `examples` folder,
 
 ## List of codes and their functions
 
+`jet_model.cpp`
+Main C++ implementation for computing SEDs of stationary, relativistic jets.
+
+`jet_main.cpp`
+Command-line entry point for the C++ engine.
+
+`run_jet.py`
+Python driver that reads TOML parameters, runs the C++ engine, writes resolved
+parameters, and optionally plots the SED.
+
+`plot_jet.py`
+Python plotting script for `jet.dat` and either legacy `jet.par` or modern
+`jet.toml`.
+
 `jet.f`
-Main code for computing SED of a stationary, relativistic jet.
+Legacy Fortran implementation retained as a reference for regression testing.
 
 `jet.old.f`
 Original code.
 
-```
-jet.pl    
-│
-└───jet.f
-```
-
 `jet.pl`
-Perl script that drives `jet.f`.
+Legacy Perl script that drives `jet.f`.
 
 
 
@@ -79,5 +99,4 @@ Physics: Spada et al. 2001 MNRAS; Piran 1999 for the internal shock equations.
 
 Copyright (c) 2016, [Rodrigo Nemmen](http://rodrigonemmen.com), [Feng Yuan](http://center.shao.ac.cn/fyuan/yuan.html).
 [All rights reserved](http://opensource.org/licenses/BSD-2-Clause).
-
 
